@@ -87,9 +87,24 @@ npm run build
 npm start
 ```
 
-### Live Deployment (Single-URL or Split Hosting)
+### Live Deployment (Vercel or Render + MongoDB Atlas)
 
-PowerPulse supports **single-URL deployment** (ideal for Render, Railway, or Fly.io with MongoDB Atlas) as well as split frontend/backend hosting:
+#### Option 1: Vercel (Frontend + Serverless API at one URL)
+
+PowerPulse includes [vercel.json](vercel.json) and [api/index.mjs](api/index.mjs) so both `client/dist` and the Express `/api` routes deploy together on Vercel:
+
+1. Create a **MongoDB Atlas** cluster, add a database user, allow network access (`0.0.0.0/0`), and copy your `MONGODB_URI`.
+2. Import your GitHub repository in **Vercel** (`Framework Preset: Other` or auto-detected via `vercel.json`).
+3. Add Environment Variables in Vercel:
+   - `NODE_ENV=production`
+   - `MONGODB_URI=<your-atlas-uri>`
+   - `JWT_SECRET=<strong-random-32+-char-secret>`
+   - `JWT_EXPIRES_IN=7d`
+   - `COOKIE_SECURE=true`
+   - `CLIENT_ORIGIN=https://<your-vercel-domain>.vercel.app`
+4. Click **Deploy**.
+
+#### Option 2: Render (Single-URL Web Service)
 
 1. Create a **MongoDB Atlas** cluster and copy the connection string into `MONGODB_URI`.
 2. Configure environment variables on your hosting service:
@@ -99,7 +114,7 @@ PowerPulse supports **single-URL deployment** (ideal for Render, Railway, or Fly
    - `COOKIE_SECURE=true`
    - `SERVE_CLIENT=true` (serves the built React app from Express so frontend + `/api` share one HTTPS origin)
    - `CLIENT_ORIGIN=https://<your-deployed-domain>`
-3. Build command: `npm install && npm run build`
+3. Build command: `npm install --include=dev && npm run build`
 4. Start command: `npm start`
 
 ### Typechecking and Tests

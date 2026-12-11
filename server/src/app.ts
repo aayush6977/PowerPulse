@@ -31,9 +31,28 @@ export function createApp() {
       },
     })
   );
+  const allowedOrigins = new Set(
+    env.clientOrigin
+      .split(',')
+      .map((o) => o.trim())
+      .filter(Boolean)
+  );
+  if (process.env.VERCEL_URL) {
+    allowedOrigins.add(`https://${process.env.VERCEL_URL}`);
+  }
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+    allowedOrigins.add(`https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`);
+  }
+
   app.use(
     cors({
-      origin: env.clientOrigin,
+      origin: (origin, callback) => {
+        if (!origin || allowedOrigins.has(origin)) {
+          callback(null, true);
+          return;
+        }
+        callback(null, false);
+      },
       credentials: true,
     })
   );
@@ -50,7 +69,7 @@ export function createApp() {
   app.use('/api', dashboardRouter);
 
   if (process.env.SERVE_CLIENT === 'true') {
-    const clientDistDir = path.resolve(__dirname, '../../../client/dist');
+    const clientDistDir = path.resolve(__dirname, '../../client/dist');
     const indexFile = path.join(clientDistDir, 'index.html');
     if (fs.existsSync(indexFile)) {
       app.use(express.static(clientDistDir));
