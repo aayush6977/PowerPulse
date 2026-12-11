@@ -1,0 +1,24 @@
+{
+  "name": "powerpulse",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PowerPulse - Electricity consumption tracking, bill estimation, and explainable usage anomaly alerts",
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n SHARED,API,WEB -c cyan,green,blue \"npm run build:watch -w shared\" \"npm run dev -w server\" \"npm run dev -w client\"",
+    "build": "npm run build -w shared && npm run build -w server && npm run build -w client",
+    "typecheck": "npm run typecheck -w shared && npm run typecheck -w server && npm run typecheck -w client",
+    "test": "npm run build -w shared && npm test -w shared && npm test -w server && npm test -w client",
+    "start": "npm run start -w server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

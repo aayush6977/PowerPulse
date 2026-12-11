@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #d6e2de;
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(247, 244, 238, 0.85) 0%, transparent 42%),
+      radial-gradient(circle at 88% 18%, rgba(166, 192, 183, 0.45) 0%, transparent 44%),
+      radial-gradient(circle at 80% 90%, rgba(217, 148, 91, 0.14) 0%, transparent 40%),
+      linear-gradient(155deg, #dfeae6 0%, #cddcd7 52%, #bfd1cb 100%);
+    background-attachment: fixed;
+    @apply text-sage-950 font-sans;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.sage-sculpt-backdrop {
+  background-color: #cbd9d4;
+  background-image:
+    radial-gradient(circle at 20% 22%, rgba(247, 244, 238, 0.82) 0%, transparent 38%),
+    radial-gradient(circle at 82% 78%, rgba(217, 148, 91, 0.24) 0%, transparent 42%),
+    linear-gradient(135deg, #9cb4ac 0%, #dce6e2 36%, #b6c9c2 72%, #88a299 100%);
+}
+
+.sage-showcase-panel {
+  background-color: #273835;
+  background-image:
+    radial-gradient(circle at 75% 25%, rgba(217, 148, 91, 0.26) 0%, transparent 46%),
+    radial-gradient(circle at 25% 75%, rgba(125, 163, 152, 0.28) 0%, transparent 50%),
+    linear-gradient(160deg, #1f2f2c 0%, #2d4440 52%, #3d5b55 100%);
+}
+
+.bento-card {
+  background-color: #f7f4ee;
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow:
+    0 14px 32px -14px rgba(31, 47, 44, 0.15),
+    0 2px 6px -1px rgba(31, 47, 44, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.bento-card-sage {
+  background-color: #e7efec;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow:
+    0 14px 32px -14px rgba(31, 47, 44, 0.15),
+    0 2px 6px -1px rgba(31, 47, 44, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.tactile-pin {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 35%, #f9eadb 0%, #d9945b 75%, #aa622c 100%);
+  box-shadow: 0 2px 4px rgba(31, 47, 44, 0.25);
+}
