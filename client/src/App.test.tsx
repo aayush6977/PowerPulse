@@ -5,6 +5,7 @@ import { ReadingFormModal } from './components/ReadingFormModal';
 import { DateRangeSelector } from './components/DateRangeSelector';
 import { TariffSettingsPage } from './pages/TariffSettingsPage';
 import { AuthPage } from './pages/AuthPage';
+import { HomePage } from './pages/HomePage';
 import { AuthProvider } from './context/AuthContext';
 import { getRangeForPreset } from './lib/dateRanges';
 import { api } from './lib/api';
@@ -113,6 +114,28 @@ describe('PowerPulse UI components', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Create Account' }));
     expect(screen.getByRole('heading', { name: 'Create Account' })).toBeInTheDocument();
     expect(screen.getByLabelText('Name')).toBeInTheDocument();
+
+    meSpy.mockRestore();
+  });
+
+  it('renders HomePage with project overview, alert rules, and Login links', async () => {
+    const meSpy = vi.spyOn(api.auth, 'me').mockRejectedValue(new Error('Unauthenticated'));
+
+    render(
+      <MemoryRouter>
+        <AuthProvider>
+          <HomePage />
+        </AuthProvider>
+      </MemoryRouter>
+    );
+
+    expect(
+      await screen.findByRole('heading', {
+        name: /Track meter readings, estimate bills, and explain unusual usage increases/i,
+      })
+    ).toBeInTheDocument();
+    expect(screen.getByText(/How Unusual Usage Alerts Work/i)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Login' })).toHaveAttribute('href', '/login');
 
     meSpy.mockRestore();
   });

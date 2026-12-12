@@ -5,6 +5,7 @@ import {
   FileSpreadsheet,
   FileText,
   Gauge,
+  Home,
   LogOut,
   Menu,
   Sliders,
@@ -15,7 +16,8 @@ import {
 import { useAuth } from '../context/AuthContext';
 
 const NAV_ITEMS = [
-  { to: '/', label: 'Dashboard', icon: Activity, end: true },
+  { to: '/', label: 'Home', icon: Home, end: true },
+  { to: '/dashboard', label: 'Dashboard', icon: Activity, end: false },
   { to: '/readings', label: 'Meter Readings', icon: Gauge, end: false },
   { to: '/import', label: 'Import CSV', icon: Upload, end: false },
   { to: '/settings/tariff', label: 'Tariff Settings', icon: Sliders, end: false },

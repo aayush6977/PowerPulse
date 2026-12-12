@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
-import { Navigate } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { Link, Navigate, useSearchParams } from 'react-router-dom';
+import { ArrowLeft } from 'lucide-react';
 import { loginSchema, registerSchema } from '@powerpulse/shared';
 import { useAuth } from '../context/AuthContext';
 import { ApiClientError } from '../lib/api';
@@ -180,15 +181,22 @@ function SculptedEnergyArtwork() {
 
 export function AuthPage() {
   const { user, login, register } = useAuth();
-  const [mode, setMode] = useState<'login' | 'register'>('login');
+  const [searchParams] = useSearchParams();
+  const initialMode =
+    searchParams.get('mode') === 'register' ? 'register' : 'login';
+  const [mode, setMode] = useState<'login' | 'register'>(initialMode);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
 
+  useEffect(() => {
+    setMode(searchParams.get('mode') === 'register' ? 'register' : 'login');
+  }, [searchParams]);
+
   if (user) {
-    return <Navigate to="/" replace />;
+    return <Navigate to="/dashboard" replace />;
   }
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -268,11 +276,20 @@ export function AuthPage() {
         {/* Right Warm Ivory Form Panel (Image 1 form structure + Image 2 tactile ivory) */}
         <div className="lg:col-span-6 bg-ivory-100 px-6 py-8 sm:px-10 sm:py-10 lg:px-12 lg:py-12 flex flex-col justify-between">
           <div>
-            <div className="inline-flex items-center gap-2 mb-2">
-              <span className="tactile-pin" />
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-sage-600">
-                Account Access
-              </span>
+            <div className="flex items-center justify-between gap-2 mb-2">
+              <div className="inline-flex items-center gap-2">
+                <span className="tactile-pin" />
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-sage-600">
+                  Account Access
+                </span>
+              </div>
+              <Link
+                to="/"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-sage-700 hover:text-sage-950 transition-colors"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" />
+                <span>Home</span>
+              </Link>
             </div>
             <h1 className="text-2xl sm:text-3xl font-bold text-sage-950 tracking-tight">
               {mode === 'login' ? 'Login' : 'Create Account'}

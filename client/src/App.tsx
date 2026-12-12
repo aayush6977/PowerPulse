@@ -2,6 +2,7 @@ import React from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { Layout } from './components/Layout';
+import { HomePage } from './pages/HomePage';
 import { AuthPage } from './pages/AuthPage';
 import { DashboardPage } from './pages/DashboardPage';
 import { ReadingsPage } from './pages/ReadingsPage';
@@ -14,7 +15,7 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-50 text-sm text-slate-600">
+      <div className="min-h-screen flex items-center justify-center text-sm text-sage-700">
         Loading PowerPulse...
       </div>
     );
@@ -32,20 +33,20 @@ export function App() {
     <AuthProvider>
       <BrowserRouter>
         <Routes>
+          <Route path="/" element={<HomePage />} />
           <Route path="/login" element={<AuthPage />} />
           <Route
-            path="/"
             element={
               <ProtectedRoute>
                 <Layout />
               </ProtectedRoute>
             }
           >
-            <Route index element={<DashboardPage />} />
-            <Route path="readings" element={<ReadingsPage />} />
-            <Route path="import" element={<ImportCsvPage />} />
-            <Route path="settings/tariff" element={<TariffSettingsPage />} />
-            <Route path="reports" element={<ReportsPage />} />
+            <Route path="/dashboard" element={<DashboardPage />} />
+            <Route path="/readings" element={<ReadingsPage />} />
+            <Route path="/import" element={<ImportCsvPage />} />
+            <Route path="/settings/tariff" element={<TariffSettingsPage />} />
+            <Route path="/reports" element={<ReportsPage />} />
           </Route>
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

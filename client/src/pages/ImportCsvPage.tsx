@@ -232,7 +232,7 @@ export function ImportCsvPage() {
           <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={() => navigate('/')}
+              onClick={() => navigate('/dashboard')}
               className="rounded-xl bg-sage-950 px-3.5 py-1.5 text-xs font-semibold text-ivory-50 hover:bg-sage-900"
             >
               View Dashboard
